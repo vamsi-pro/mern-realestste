@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import Login from './pages/login'
 import Profile from './pages/profile'
 import Register from './pages/register'
+import PrivateRoute from './components/ProtecteRoutes'
 
 interface AppInterface {}
 
@@ -19,7 +20,9 @@ const App: FC<AppInterface> = ({}) => {
         <Route path="/login" element={<Login />} />
         <Route path="/about" element={<About />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route element={<PrivateRoute />}>
+          <Route path="profile" element={<Profile />} />
+        </Route>
         <Route path="*" element={<ErrorPage />} />
       </Routes>
     </BrowserRouter>

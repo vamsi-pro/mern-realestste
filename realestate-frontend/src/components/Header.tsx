@@ -1,9 +1,13 @@
 import React, { FC, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaSearch } from 'react-icons/fa'
+import { useSelector } from 'react-redux'
 
 const Header: FC = () => {
   const [searchTerm, setSearchTerm] = useState<string>('')
+  const { currentUser } = useSelector((state) => state.user)
+
+  console.log('currentUser', currentUser)
 
   const handleSubmit = () => {}
 
@@ -44,11 +48,22 @@ const Header: FC = () => {
               About
             </li>
           </Link>
-          <Link to="/login">
-            <li className="hidden sm:inline text-slate-700 hover:underline">
-              Login
-            </li>
-          </Link>
+
+          {currentUser ? (
+            <Link to="/profile">
+              <img
+                className="rounded-full h-7 w-7 object-cover"
+                src={currentUser?.avatar}
+                alt="profile"
+              />
+            </Link>
+          ) : (
+            <Link to="/login">
+              <li className="hidden sm:inline text-slate-700 hover:underline">
+                Log in
+              </li>
+            </Link>
+          )}
         </ul>
       </div>
     </header>

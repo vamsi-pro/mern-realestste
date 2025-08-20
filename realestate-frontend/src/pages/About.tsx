@@ -7,3 +7,4 @@ const About: FC<AboutPage> = () => {
 }
 
 export default About
+ 
